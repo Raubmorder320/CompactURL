@@ -2,7 +2,7 @@ services:
   # === ID GENERATOR (Остается один, он Singleton) ===
   id_generator:
     container_name: compact_id_gen
-    image: ghcr.io/raubmorder320/compacturl-id_gen:lab2
+    image: ghcr.io/raubmorder320/compacturl-id_gen:lab3
     ports:
       - "8000:8000" # Оставляем для дебага, но в идеале тоже скрыть
     volumes:
@@ -11,7 +11,7 @@ services:
 
   # === ROUTER SERVICE (КЛАСТЕР x2) ===
   router_service:
-    image: ghcr.io/raubmorder320/compacturl-router:lab1
+    image: ghcr.io/raubmorder320/compacturl-router:lab3
 
 
     deploy:
@@ -24,7 +24,7 @@ services:
 
   # === API SERVICE (КЛАСТЕР x2) ===
   api_service:
-    image: ghcr.io/raubmorder320/compacturl-api:lab2
+    image: ghcr.io/raubmorder320/compacturl-api:lab3
 
 
     deploy:
