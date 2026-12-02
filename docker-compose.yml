@@ -12,10 +12,8 @@ services:
 
   # === ROUTER SERVICE (КЛАСТЕР x2) ===
   router_service:
-    # container_name УБИРАЕМ! Нельзя дать одно имя двум контейнерам.
     build: 
       context: ./services/router_service
-    # ports УБИРАЕМ! Доступ только внутри сети Docker.
     deploy:
       replicas: 2
     volumes:
