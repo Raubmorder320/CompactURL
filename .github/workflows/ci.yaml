@@ -60,8 +60,8 @@ jobs:
       - name: push to ghcr
         run: |
           docker image ls
-          docker tag speedrunners-id_generator ghcr.io/raubmorder320/compacturl-id_gen:lab2
-          docker tag speedrunners-router_service ghcr.io/raubmorder320/compacturl-router:lab1
-          docker tag speedrunners-api_service ghcr.io/raubmorder320/compacturl-api:lab2
+          docker tag compacturl-id_generator ghcr.io/raubmorder320/compacturl-id_gen:lab2
+          docker tag compacturl-router_service ghcr.io/raubmorder320/compacturl-router:lab1
+          docker tag compacturl-api_service ghcr.io/raubmorder320/compacturl-api:lab2
           docker compose -f compose.deploy.yml push
         
