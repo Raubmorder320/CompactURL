@@ -60,9 +60,9 @@ jobs:
       - name: push to ghcr
         run: |
           docker image ls
-          docker tag compacturl-id_generator:lab3 ghcr.io/raubmorder320/compacturl-id_gen:lab3
-          docker tag compacturl-router_service:lab3 ghcr.io/raubmorder320/compacturl-router:lab3
-          docker tag compacturl-api_service:lab3 ghcr.io/raubmorder320/compacturl-api:lab3
+          docker tag compacturl-id_generator:latest ghcr.io/raubmorder320/compacturl-id_gen:lab3
+          docker tag compacturl-router_service:latest ghcr.io/raubmorder320/compacturl-router:lab3
+          docker tag compacturl-api_service:latest ghcr.io/raubmorder320/compacturl-api:lab3
           docker push ghcr.io/raubmorder320/compacturl-id_gen:lab3
           docker push ghcr.io/raubmorder320/compacturl-router:lab3
           docker push ghcr.io/raubmorder320/compacturl-api:lab3
