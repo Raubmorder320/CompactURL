@@ -59,6 +59,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: push to ghcr
         run: |
+          docker image ls
           docker tag compacturl-id_gen:lab3 ghcr.io/raubmorder320/compacturl-id_gen:lab3
           docker tag compacturl-router:lab3 ghcr.io/raubmorder320/compacturl-router:lab3
           docker tag compacturl-api:lab3 ghcr.io/raubmorder320/compacturl-api:lab3
