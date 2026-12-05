@@ -59,8 +59,5 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: push to ghcr
         run: |
-          docker tag compacturl-id_generator ghcr.io/raubmorder320/compacturl-id_gen:lab3
-          docker tag compacturl-router_service ghcr.io/raubmorder320/compacturl-router:lab3
-          docker tag compacturl-api_service ghcr.io/raubmorder320/compacturl-api:lab3
           docker compose -f compose.deploy.yml push
         
