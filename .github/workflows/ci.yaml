@@ -35,6 +35,8 @@ jobs:
     permissions:
       contents: read
       packages: write
+    outputs:
+      release_tag: ${{ steps.publish.outputs.release_tag }}
     steps:
       - name: checkout
         uses: actions/checkout@v5
@@ -58,6 +60,8 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: push to ghcr
+        id: publish
+
         run: |
           RELEASE_TAG="sha-${GITHUB_SHA::8}"
           docker image ls
@@ -67,16 +71,13 @@ jobs:
           docker push ghcr.io/raubmorder320/compacturl-id_gen:${RELEASE_TAG}
           docker push ghcr.io/raubmorder320/compacturl-router:${RELEASE_TAG}
           docker push ghcr.io/raubmorder320/compacturl-api:${RELEASE_TAG}
+          printf 'release_tag=%s' "${RELEASE_TAG}" >> $GITHUB_OUTPUT
   deploy:
     runs-on: self-hosted
     needs: integration
     steps:
-      - name: checkout
-        uses: actions/checkout@v5
-      - name: setup python
-        uses: actions/setup-python@v6
-        with:
-          python-version: "3.11"
       - name: run deploy
-        run: bash ~/deploy.sh
-        
+        working-directory: /home/alex
+        env:
+          RELEASE_TAG: ${{ needs.integration.outputs.release_tag }}
+        run: bash deploy.sh
