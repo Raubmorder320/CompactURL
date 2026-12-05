@@ -78,5 +78,5 @@ jobs:
         with:
           python-version: "3.11"
       - name: run deploy
-        run: bash deploy.sh
+        run: bash ~/deploy.sh
         
