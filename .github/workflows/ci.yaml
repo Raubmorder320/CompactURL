@@ -59,11 +59,24 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: push to ghcr
         run: |
+          RELEASE_TAG="sha-${GITHUB_SHA::8}"
           docker image ls
-          docker tag compacturl-id_generator:latest ghcr.io/raubmorder320/compacturl-id_gen:lab3
-          docker tag compacturl-router_service:latest ghcr.io/raubmorder320/compacturl-router:lab3
-          docker tag compacturl-api_service:latest ghcr.io/raubmorder320/compacturl-api:lab3
-          docker push ghcr.io/raubmorder320/compacturl-id_gen:lab3
-          docker push ghcr.io/raubmorder320/compacturl-router:lab3
-          docker push ghcr.io/raubmorder320/compacturl-api:lab3
+          docker tag compacturl-id_generator:latest ghcr.io/raubmorder320/compacturl-id_gen:${RELEASE_TAG}
+          docker tag compacturl-router_service:latest ghcr.io/raubmorder320/compacturl-router:${RELEASE_TAG}
+          docker tag compacturl-api_service:latest ghcr.io/raubmorder320/compacturl-api:${RELEASE_TAG}
+          docker push ghcr.io/raubmorder320/compacturl-id_gen:${RELEASE_TAG}
+          docker push ghcr.io/raubmorder320/compacturl-router:${RELEASE_TAG}
+          docker push ghcr.io/raubmorder320/compacturl-api:${RELEASE_TAG}
+    deploy:
+      runs-on: self-hosted
+      needs: integration
+      steps:
+        - name: checkout
+          uses: actions/checkout@v5
+        - name: setup python
+          uses: actions/setup-python@v6
+          with:
+            python-version: "3.11"
+        - name: run deploy
+          run: bash deploy.sh
         
